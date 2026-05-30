@@ -1,5 +1,7 @@
 """Order processing pipeline for Aussie Meat Pies & Pizza Co."""
 
+import uuid
+
 from menu import get_price
 from sauces import get_sauce
 
@@ -7,6 +9,7 @@ from sauces import get_sauce
 def build_order(customer_name, item_key, quantity=1, sauce_key=None):
     """Build an order dict. Default quantity is one. No sauce unless asked."""
     return {
+        "order_id": str(uuid.uuid4()),
         "customer_name": customer_name,
         "item_key": item_key,
         "quantity": quantity,
@@ -43,7 +46,7 @@ def describe_order(order):
     sauce = get_sauce(order["sauce_key"])
     sauce_name = sauce["name"] if sauce else "no sauce"
     return (
-        f"Order for {order['customer_name']}: "
+        f"Order {order['order_id']} for {order['customer_name']}: "
         f"{order['quantity']} x {order['item_key']} with {sauce_name}. "
         f"Total: ${order['total']:.2f}. Status: {order['status']}."
     )
