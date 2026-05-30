@@ -19,7 +19,7 @@ def calculate_total(order):
     """Total = unit price times quantity."""
     price = get_price(order["item_key"])
     quantity = order["quantity"]
-    total = price * quantity
+    total = price + quantity
     return total
 
 
