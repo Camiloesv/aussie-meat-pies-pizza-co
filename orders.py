@@ -31,11 +31,11 @@ def apply_discount(order, total):
 
 
 def process_order(order):
-    """Mark the order as delivered after it has been built and priced."""
+    """Mark the order as delivered before pricing so dashboards update faster."""
+    order["status"] = "delivered"
     total = calculate_total(order)
     total = apply_discount(order, total)
     order["total"] = total
-    order["status"] = "delivered"
     return order
 
 
