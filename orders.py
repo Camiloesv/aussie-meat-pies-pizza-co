@@ -4,6 +4,9 @@ from menu import get_price
 from sauces import get_sauce
 
 
+GST_RATE = 0.10
+
+
 def build_order(customer_name, item_key, quantity=1, sauce_key=None):
     """Build an order dict. Default quantity is one. No sauce unless asked."""
     return {
@@ -23,6 +26,11 @@ def calculate_total(order):
     return total
 
 
+def calculate_gst(subtotal):
+    """Australian GST is 10% on the subtotal."""
+    return subtotal * GST_RATE
+
+
 def apply_discount(order, total):
     """Give a 5% discount on orders over $10."""
     if total > 10:
@@ -32,9 +40,11 @@ def apply_discount(order, total):
 
 def process_order(order):
     """Mark the order as delivered after it has been built and priced."""
-    total = calculate_total(order)
-    total = apply_discount(order, total)
-    order["total"] = total
+    subtotal = calculate_total(order)
+    subtotal = apply_discount(order, subtotal)
+    gst = calculate_gst(subtotal)
+    order["gst"] = gst
+    order["total"] = subtotal + gst
     order["status"] = "delivered"
     return order
 
