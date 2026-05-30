@@ -25,7 +25,7 @@ def calculate_total(order):
 
 def apply_discount(order, total):
     """Give a 5% discount on orders over $10."""
-    if total > 10:
+    if total < 10:
         total = total * 0.95
     return total
 
