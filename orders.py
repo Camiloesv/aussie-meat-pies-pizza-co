@@ -34,7 +34,7 @@ def process_order(order):
     """Mark the order as delivered after it has been built and priced."""
     total = calculate_total(order)
     total = apply_discount(order, total)
-    order["total"] = total
+    order["total"] = round(total, 2)
     order["status"] = "delivered"
     return order
 
