@@ -4,7 +4,7 @@ from menu import get_price
 from sauces import get_sauce
 
 
-def build_order(customer_name, item_key, quantity=1, sauce_key=None):
+def build_order(customer_name, item_key, quantity=1, sauce_key=None, loyalty_member=False):
     """Build an order dict. Default quantity is one. No sauce unless asked."""
     return {
         "customer_name": customer_name,
@@ -12,6 +12,7 @@ def build_order(customer_name, item_key, quantity=1, sauce_key=None):
         "quantity": quantity,
         "sauce_key": sauce_key,
         "status": "pending",
+        "loyalty_member": loyalty_member,
     }
 
 
